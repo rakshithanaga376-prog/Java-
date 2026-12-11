@@ -1,0 +1,233 @@
+Day 2
+
+1) ///Find the maximum sum of a continuous subarray using two for loops.
+
+
+//Opposite-direction pointers
+
+public class Demo {
+    public static void main(String[] args) {
+        int[] arr = {2, 4, 6, 8, 10};
+        int target = 16;
+        int left = 0;
+        int right = arr.length - 1;
+        
+        while (left < right) {
+            int sum = arr[left] + arr[right];
+            if (sum == target) {
+                System.out.println(arr[left] + " " + arr[right]);
+                break;
+            }
+            else if (sum < target) {
+                left++;
+            }
+            else {
+                right--;
+            }
+        }
+    }
+}
+
+2)......
+
+public class Main {
+    public static void main(String[] args) {
+       int[] arr = {1, 2, 2, 2, 3, 3, 4};
+        int slow = 0;
+        for(int fast = 1; fast < arr.length; fast++){
+            if(arr[slow] != arr[fast]){
+                slow++;
+                arr[slow] = arr[fast];                                               
+            }
+        }
+        for(int i = 0; i <= slow; i++){
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+
+3)Variable size sliding window
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        int[] nums = {2, 3, 1, 2, 4, 3};
+        int target = 7;
+        int left = 0;
+        int sum = 0;
+        int min = Integer.MAX_VALUE;
+
+        for(int right = 0; right < nums.length; right++){
+            sum = sum + nums[right];
+            while (sum >= target){
+                min = Math.min(min, right - left + 1);
+                sum = sum - nums[left];
+                left++;
+            }
+        }
+        if(min == Integer.MAX_VALUE){
+            System.out.println(0);
+        } else {
+            System.out.println(min);
+        }
+    }
+ }
+        
+
+4) Leet Code (3rd problem) Length of Longest Substring
+
+class Solution {
+    public int lengthOfLongestSubstring(String s) {
+
+        int max = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+
+            String sub = "";
+
+            for (int j = i; j < s.length(); j++) {
+
+                char ch = s.charAt(j);
+
+                if (sub.contains(String.valueOf(ch))) {
+                    break;
+                }
+
+                sub = sub + ch;
+
+                max = Math.max(max, sub.length());
+            }
+        }
+
+        return max;
+    }
+}
+
+
+5) Leet Code (121 problem) 
+class Solution {
+    public int maxProfit(int[] prices) {
+        
+        int minPrice = prices[0];
+        int maxProfit = 0;
+        for(int price : prices){
+            minPrice =  Math.min(minPrice, price);
+            int profit = price - minPrice;
+            maxProfit = Math.max(maxProfit, profit);
+        }
+        return maxProfit;
+    }
+}
+
+
+6) Leet code (238)
+
+class Solution {
+    public int[] productExceptSelf(int[] nums) {
+
+        int n = nums.length;
+        int[] result = new int[n];
+
+        int left = 1;
+
+        for (int i = 0; i < n; i++) {
+            result[i] = left;
+            left = left * nums[i];
+        }
+
+        int right = 1;
+
+        for (int i = n - 1; i >= 0; i--) {
+            result[i] = result[i] * right;
+            right = right * nums[i];
+        }
+
+        return result;
+    }
+}
+
+7)leet code(169)
+
+class Solution {
+    public int majorityElement(int[] nums) {
+        Arrays.sort(nums);
+        return nums[nums.length / 2];
+    }
+}
+    
+
+8)a)Leet code (724)(sir code - one test case failed)
+
+class Solution {
+    public int pivotIndex(int[] nums) {
+        for (int i = 0; i < nums.length; i++){
+        int leftSum = 0;
+        int rightSum = 0; 
+        for(int j = 0; j < i; j++){
+            leftSum = leftSum + nums[j];
+        }
+        for(int j = 1; j < nums.length; j++){
+            rightSum = rightSum + nums[j];
+        }
+        if(leftSum == rightSum){
+            return i;
+        }
+        }
+        return -1;
+    }
+}
+
+
+b)leet code (cg)(724)
+
+class Solution {
+    public int pivotIndex(int[] nums) {
+
+        int total = 0;
+        int left = 0;
+
+        for (int num : nums) {
+            total += num;
+        }
+
+        for (int i = 0; i < nums.length; i++) {
+
+            int right = total - left - nums[i];
+
+            if (left == right) {
+                return i;
+            }
+
+            left += nums[i];
+        }
+
+        return -1;
+    }
+}
+
+9)a)Leet code (15 - sir answer)
+
+class Solution {
+    public List<List<Integer>> threeSum(int[] nums) {
+        Arrays.sort(nums);
+        List<List<Integer>> result = new ArrayList<>();
+        for(int i = 0; i < nums.length; i++){
+            for(int j = i + 1; j < nums.length; j++){
+                for(int k = j + 1; k < nums.length; k++){
+                    if(nums[i] + nums[j] + nums[k] == 0){
+                        List<Integer> temp = Arrays.asList(nums[i], nums[j], nums[k]);
+                        if(!result.contains(temp)){
+                            result.add(temp);
+                        }
+                    }
+            }
+        }    
+        
+        }
+        return result;
+    }
+}
+
+10) leet code(167)
+
