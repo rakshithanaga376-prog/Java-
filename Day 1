@@ -1,4 +1,4 @@
-1) SUB Array of Array
+1) SUB Array of Array.
 public class Main{
 
     public static void main(String[] args) {
