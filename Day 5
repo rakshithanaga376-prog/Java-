@@ -1,0 +1,355 @@
+Day 5
+
+1)  Singly Linked List
+import java.util.Scanner;
+
+class Node {
+    int data;
+    Node next;
+
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("enter the nodes");
+        int n = sc.nextInt();
+
+        Node head = null;
+        Node tail = null;
+
+        for (int i = 0; i < n; i++) {
+            int value = sc.nextInt();
+            Node nn = new Node(value);
+            if (head == null) {
+                head = nn;
+                tail = nn;
+            } else {
+                tail.next = nn;
+                tail = nn;
+            }
+        }
+
+        System.out.println("Display the linkedlist");
+        Node temp = head;
+        while (temp != null) {
+            System.out.print(temp.data + " -> ");
+            temp = temp.next;
+        }
+        System.out.println("null");
+
+        sc.close();
+    }
+}
+
+2)Doubly Linked List
+
+import java.util.Scanner;
+
+class Node {
+    int data;
+    Node prev;
+    Node next;
+
+    Node(int data) {
+        this.data = data;
+        this.prev = null;
+        this.next = null;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter the number of nodes:");
+        int n = sc.nextInt();
+
+        Node head = null;
+        Node tail = null;
+
+        for (int i = 0; i < n; i++) {
+
+            int value = sc.nextInt();
+
+            Node nn = new Node(value);
+
+            if (head == null) {
+                head = nn;
+                tail = nn;
+            }
+            else {
+                tail.next = nn;
+                nn.prev = tail;
+                tail = nn;
+            }
+        }
+
+        System.out.println("Display the linked list (Forward):");
+
+        Node temp = head;
+
+        while (temp != null) {
+            System.out.print(temp.data + " ");
+            temp = temp.next;
+        }
+
+        System.out.println("null");
+
+        System.out.println("Display the linked list (Backward):");
+
+        temp = tail;
+
+        while (temp != null) {
+            System.out.print(temp.data + " ");
+            temp = temp.prev;
+        }
+
+        System.out.println("null");
+
+        sc.close();
+    }
+}
+
+3)Leet Code (876)
+
+a)  Brut Force approach
+class Solution {
+    public ListNode middleNode(ListNode head) {
+
+        int count = 0;
+        ListNode temp = head;
+
+        // Count number of nodes
+        while (temp != null) {
+            count++;
+            temp = temp.next;
+        }
+
+        // Find middle node
+        temp = head;
+
+        for (int i = 0; i < count / 2; i++) {
+            temp = temp.next;
+        }
+
+        return temp;
+    }
+}
+
+
+b) Fast and Slow Pointer Approach
+
+class Solution {
+    public ListNode middleNode(ListNode head) {
+
+        ListNode slow = head;
+        ListNode fast = head;
+
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+
+        return slow;
+    }
+}
+
+4)  Leet Code (141)
+
+b) Fast and Slow Pointer Approach
+
+public class Solution {
+    public boolean hasCycle(ListNode head) {
+
+        ListNode slow = head;
+        ListNode fast = head;
+
+        while (fast != null && fast.next != null) {
+
+            slow = slow.next;
+            fast = fast.next.next;
+
+            if (slow == fast) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
+
+b) brute force method
+
+import java.util.HashSet;
+
+public class Solution {
+    public boolean hasCycle(ListNode head) {
+
+        HashSet<ListNode> set = new HashSet<>();
+
+        ListNode temp = head;
+
+        while (temp != null) {
+
+            if (set.contains(temp)) {
+                return true;
+            }
+
+            set.add(temp);
+            temp = temp.next;
+        }
+
+        return false;
+    }
+}
+
+5) Leet Code (206)
+
+class Solution {
+    public ListNode reverseList(ListNode head) {
+
+        ListNode prev = null;
+        ListNode curr = head;
+
+        while (curr != null) {
+
+            ListNode next = curr.next;
+
+            curr.next = prev;
+
+            prev = curr;
+
+            curr = next;
+        }
+
+        return prev;
+    }
+}
+
+
+b) Brute Force Method
+
+import java.util.Stack;
+
+class Solution {
+    public ListNode reverseList(ListNode head) {
+
+        Stack<Integer> stack = new Stack<>();
+
+        ListNode temp = head;
+
+        while (temp != null) {
+            stack.push(temp.val);
+            temp = temp.next;
+        }
+
+        temp = head;
+
+        while (temp != null) {
+            temp.val = stack.pop();
+            temp = temp.next;
+        }
+
+        return head;
+    }
+}
+
+6)  Leet Code (21)
+
+a) Brute Force Method
+import java.util.*;
+
+class Solution {
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+
+        ArrayList<Integer> arr = new ArrayList<>();
+
+        while (list1 != null) {
+            arr.add(list1.val);
+            list1 = list1.next;
+        }
+
+        while (list2 != null) {
+            arr.add(list2.val);
+            list2 = list2.next;
+        }
+
+        Collections.sort(arr);
+
+        ListNode dummy = new ListNode(0);
+        ListNode temp = dummy;
+
+        for (int num : arr) {
+            temp.next = new ListNode(num);
+            temp = temp.next;
+        }
+
+        return dummy.next;
+    }
+}
+
+b) Optimized Approach (Two Pointers)
+
+class Solution {
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+
+        ListNode dummy = new ListNode(0);
+        ListNode temp = dummy;
+
+        while (list1 != null && list2 != null) {
+
+            if (list1.val <= list2.val) {
+                temp.next = list1;
+                list1 = list1.next;
+            } else {
+                temp.next = list2;
+                list2 = list2.next;
+            }
+
+            temp = temp.next;
+        }
+
+        if (list1 != null) {
+            temp.next = list1;
+        }
+
+        if (list2 != null) {
+            temp.next = list2;
+        }
+
+        return dummy.next;
+    }
+}
+
+7) Leet Code (160)
+
+public class Solution {
+    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+
+        ListNode t1 = headA;
+
+        while (t1 != null) {
+
+            ListNode t2 = headB;
+
+            while (t2 != null) {
+
+                if (t1 == t2) {
+                    return t1;
+                }
+
+                t2 = t2.next;
+            }
+
+            t1 = t1.next;
+        }
+
+        return null;
+    }
+}
