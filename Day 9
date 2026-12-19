@@ -1,0 +1,176 @@
+Day 9
+
+1)Leet Code (1971)
+
+class Solution {
+    public boolean validPath(int n, int[][] edges, int source, int destination) {
+
+        List<List<Integer>> adj = new ArrayList<>();
+
+        for (int i = 0; i < n; i++) {
+            adj.add(new ArrayList<>());
+        }
+
+        for (int[] edge : edges) {
+            int u = edge[0];
+            int v = edge[1];
+
+            adj.get(u).add(v);
+            adj.get(v).add(u);
+        }
+
+        boolean[] visited = new boolean[n];
+
+        return dfs(source, destination, adj, visited);
+    }
+
+    public boolean dfs(int node, int destination,
+                       List<List<Integer>> adj,
+                       boolean[] visited) {
+
+        if (node == destination) {
+            return true;
+        }
+
+        visited[node] = true;
+
+        for (int next : adj.get(node)) {
+            if (!visited[next]) {
+                if (dfs(next, destination, adj, visited)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+}
+
+2) Leet Code (733)
+
+class Solution {
+
+    public int[][] floodFill(int[][] image,
+                             int sr, int sc, int color) {
+
+        int originalColor = image[sr][sc];
+
+        if (originalColor == color) {
+            return image;
+        }
+
+        dfs(image, sr, sc, originalColor, color);
+
+        return image;
+    }
+
+    public void dfs(int[][] image, int sr, int sc,
+                    int originalColor, int color) {
+
+        // Boundary checking
+        if (sr < 0 || sc < 0 ||
+            sr >= image.length ||
+            sc >= image[0].length) {
+            return;
+        }
+
+        // Check whether the pixel has the original color
+        if (image[sr][sc] != originalColor) {
+            return;
+        }
+
+        // Change the color
+        image[sr][sc] = color;
+
+        // Visit four directions
+        dfs(image, sr - 1, sc, originalColor, color); // Up
+        dfs(image, sr + 1, sc, originalColor, color); // Down
+        dfs(image, sr, sc - 1, originalColor, color); // Left
+        dfs(image, sr, sc + 1, originalColor, color); // Right
+    }
+}
+
+3)Leet Code (200)
+
+class Solution {
+
+    public int numIslands(char[][] grid) {
+
+        int rows = grid.length;
+        int columns = grid[0].length;
+
+        int count = 0;
+
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < columns; j++) {
+
+                if (grid[i][j] == '1') {
+                    count++;
+
+                    dfs(grid, i, j, rows, columns);
+                }
+            }
+        }
+
+        return count;
+    }
+
+    public void dfs(char[][] grid, int i, int j,
+                    int rows, int columns) {
+
+        if (i < 0 || j < 0 || i >= rows || j >= columns) {
+            return;
+        }
+
+        if (grid[i][j] == '0') {
+            return;
+        }
+
+        grid[i][j] = '0';
+
+        dfs(grid, i - 1, j, rows, columns);
+        dfs(grid, i + 1, j, rows, columns);
+        dfs(grid, i, j - 1, rows, columns);
+        dfs(grid, i, j + 1, rows, columns);
+    }
+}
+
+4) Leet Code (55)
+
+class Solution {
+    public boolean canJump(int[] nums) {
+       int maxIndex = 0;
+       for(int i = 0; i < nums.length; i++){
+        if(i > maxIndex){
+            return false;
+        }
+        maxIndex = Math.max(maxIndex, i + nums[i]);
+        if(maxIndex >= nums.length - 1){
+            return true;
+        }
+       } 
+       return true;
+    }
+}
+
+5)Leet Code (435)
+
+class Solution {
+    public int eraseOverlapIntervals(int[][] intervals) {
+        int n = intervals.length;
+        if (n == 0)
+        return 0;
+        Arrays.sort(intervals, (a, b) -> Integer.compare(a[1], b[1]));
+        int count = 1;
+        int lastEnd = intervals[0][1];
+        for(int i = 1; i < n; i++){
+            if(intervals[i][0] >= lastEnd){
+                count++;
+                lastEnd = intervals[i][1];
+            }
+        }
+        return n - count;
+    }
+}
+
+
